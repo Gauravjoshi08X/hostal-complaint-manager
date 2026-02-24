@@ -1,0 +1,229 @@
+/* ============================================================
+   Hostel Complaint Management System — Global Styles
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --primary:   #4f46e5;
+    --primary-d: #3730a3;
+    --danger:    #ef4444;
+    --success:   #22c55e;
+    --warning:   #f59e0b;
+    --info:      #3b82f6;
+    --bg:        #f8fafc;
+    --card:      #ffffff;
+    --text:      #1e293b;
+    --muted:     #64748b;
+    --border:    #e2e8f0;
+    --radius:    8px;
+    --shadow:    0 2px 8px rgba(0,0,0,.08);
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* ── Navbar ─────────────────────────────────────────────── */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--primary);
+    color: #fff;
+    padding: .75rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+.navbar .brand {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+}
+.nav-links { display: flex; gap: 1rem; align-items: center; }
+.nav-links a {
+    color: rgba(255,255,255,.85);
+    text-decoration: none;
+    font-size: .9rem;
+    transition: color .2s;
+}
+.nav-links a:hover { color: #fff; }
+.btn-logout {
+    background: rgba(255,255,255,.2);
+    padding: .3rem .75rem;
+    border-radius: 20px;
+}
+
+/* ── Container ──────────────────────────────────────────── */
+.container {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* ── Card ────────────────────────────────────────────────── */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+}
+.card h2 { margin-bottom: 1rem; font-size: 1.2rem; }
+
+/* ── Forms ───────────────────────────────────────────────── */
+.form-group { margin-bottom: 1rem; }
+.form-group label {
+    display: block;
+    font-size: .85rem;
+    font-weight: 600;
+    margin-bottom: .35rem;
+    color: var(--muted);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: .55rem .75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: .95rem;
+    font-family: inherit;
+    background: var(--bg);
+    transition: border-color .2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79,70,229,.15);
+}
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.btn {
+    display: inline-block;
+    padding: .55rem 1.2rem;
+    border: none;
+    border-radius: var(--radius);
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, transform .1s;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary  { background: var(--primary);  color: #fff; }
+.btn-primary:hover  { background: var(--primary-d); }
+.btn-danger   { background: var(--danger);   color: #fff; }
+.btn-success  { background: var(--success);  color: #fff; }
+.btn-sm { padding: .3rem .7rem; font-size: .82rem; }
+
+/* ── Alerts ──────────────────────────────────────────────── */
+.alert {
+    padding: .75rem 1rem;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    font-size: .9rem;
+}
+.alert-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.alert-error   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.alert-info    { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+
+/* ── Table ───────────────────────────────────────────────── */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: .65rem .9rem; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: var(--bg); font-weight: 600; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
+tr:hover td { background: #f1f5f9; }
+
+/* ── Status badges ───────────────────────────────────────── */
+.badge {
+    display: inline-block;
+    padding: .2rem .6rem;
+    border-radius: 20px;
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+.badge-pending     { background: #fef9c3; color: #854d0e; }
+.badge-inprogress  { background: #dbeafe; color: #1e40af; }
+.badge-resolved    { background: #dcfce7; color: #166534; }
+.badge-rejected    { background: #fee2e2; color: #991b1b; }
+
+.badge-low    { background: #f0fdf4; color: #166534; }
+.badge-medium { background: #fef9c3; color: #854d0e; }
+.badge-high   { background: #fee2e2; color: #991b1b; }
+
+/* ── Stats grid ──────────────────────────────────────────── */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem 1rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+.stat-card .stat-number { font-size: 2rem; font-weight: 800; color: var(--primary); }
+.stat-card .stat-label  { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+
+/* ── Page header ─────────────────────────────────────────── */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+.page-header h1 { font-size: 1.5rem; }
+
+/* ── Footer ──────────────────────────────────────────────── */
+.footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--muted);
+    font-size: .85rem;
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+}
+
+/* ── Auth pages ──────────────────────────────────────────── */
+.auth-wrap {
+    max-width: 420px;
+    margin: 4rem auto;
+}
+.auth-wrap h1 { text-align: center; margin-bottom: 1.5rem; font-size: 1.6rem; }
+
+/* ── Timeline (status history) ───────────────────────────── */
+.timeline { list-style: none; border-left: 2px solid var(--border); padding-left: 1.5rem; }
+.timeline li {
+    position: relative;
+    padding: .5rem 0 .5rem .5rem;
+    font-size: .88rem;
+}
+.timeline li::before {
+    content: '';
+    position: absolute;
+    left: -1.65rem;
+    top: .8rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 2px solid var(--card);
+}
+.timeline .ts-time { display: block; font-size: .75rem; color: var(--muted); }
