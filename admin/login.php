@@ -61,7 +61,7 @@ $B = BASE_URL;
         </form>
     </div>
     <p style="text-align:center; font-size:.85rem; color:var(--muted)">
-        Default: admin / admin123 — change after first login!
+        Default: admin / password — change after first login!
     </p>
 </div>
 
